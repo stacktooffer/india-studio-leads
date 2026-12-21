@@ -9,8 +9,11 @@
   var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
   function newOrderId() {
-    var s = "";
-    for (var i = 0; i < 6; i++) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+    var s = "", buf = new Uint8Array(6), limit = 256 - (256 % ALPHABET.length);
+    while (s.length < 6) {
+      crypto.getRandomValues(buf);
+      for (var i = 0; i < buf.length && s.length < 6; i++) if (buf[i] < limit) s += ALPHABET[buf[i] % ALPHABET.length];
+    }
     return "DS-" + s;
   }
   var orderId = sessionStorage.getItem("ds_order_id") || newOrderId();
