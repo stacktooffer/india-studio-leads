@@ -16,6 +16,14 @@
   var orderId = sessionStorage.getItem("ds_order_id") || newOrderId();
   sessionStorage.setItem("ds_order_id", orderId);
 
+  function copyWithFeedback(btn, text) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function () {
+      var original = btn.textContent;
+      btn.textContent = "Copied"; btn.classList.add("confirmed");
+      setTimeout(function () { btn.textContent = original; btn.classList.remove("confirmed"); }, 2000);
+    }).catch(function () {});
+  }
   function upiLink() {
     var t = TIERS[tier];
     // Keep the @ in the UPI ID unencoded (the form UPI apps expect); encode the rest.
@@ -54,7 +62,7 @@
   document.querySelectorAll(".tier-pick").forEach(function (b) {
     b.addEventListener("click", function () {
       tier = b.getAttribute("data-tier"); render();
-      document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("checkout").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   });
   document.getElementById("f-tier").addEventListener("change", function (e) { tier = e.target.value; render(); });
@@ -62,7 +70,7 @@
     orderId = newOrderId(); sessionStorage.setItem("ds_order_id", orderId); render();
   });
   document.getElementById("copy-upi").addEventListener("click", function () {
-    if (cfg.live) navigator.clipboard.writeText(cfg.upi_id);
+    if (cfg.live) copyWithFeedback(this, cfg.upi_id);
   });
   document.querySelectorAll(".filter-btn").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -80,7 +88,7 @@
     var email = document.getElementById("f-email").value.trim();
     var utr = document.getElementById("f-utr").value.trim();
     var err = document.getElementById("form-error");
-    function fail(msg) { err.textContent = msg; err.classList.remove("hidden"); }
+    function fail(msg) { err.textContent = msg; err.classList.remove("hidden"); err.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); }
     err.classList.add("hidden");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid delivery email.");
     if (!/^\d{12}$/.test(utr)) return fail("The UTR is the 12-digit reference in your UPI payment receipt. Please check it and try again.");
@@ -98,7 +106,7 @@
       document.getElementById("form-done-text").textContent = "Our confirmation form opened in a new tab with your Order ID, pack, email and UTR filled in. Press Submit there to finish — that is what starts your delivery. We will match your UTR against the bank credit and email your dataset ZIP, usually within 15–30 minutes.";
       var body2 = "Order ID: " + orderId + "\nPack: " + TIERS[tier].short + " (₹" + TIERS[tier].price + ")\nDelivery email: " + email + "\nUPI UTR: " + utr;
       document.getElementById("mailto-btn").href = "mailto:" + cfg.support_email + "?subject=" + encodeURIComponent("Payment confirmation " + orderId) + "&body=" + encodeURIComponent(body2);
-      document.getElementById("copy-details").onclick = function () { navigator.clipboard.writeText(body2); };
+      document.getElementById("copy-details").onclick = function () { copyWithFeedback(this, body2); };
       return;
     }
     var done = function (text) {
@@ -106,7 +114,7 @@
       document.getElementById("form-done-text").textContent = text;
       var body = "Order ID: " + orderId + "\nPack: " + TIERS[tier].short + " (₹" + TIERS[tier].price + ")\nDelivery email: " + email + "\nUPI UTR: " + utr;
       document.getElementById("mailto-btn").href = "mailto:" + cfg.support_email + "?subject=" + encodeURIComponent("Payment confirmation " + orderId) + "&body=" + encodeURIComponent(body);
-      document.getElementById("copy-details").onclick = function () { navigator.clipboard.writeText(body); };
+      document.getElementById("copy-details").onclick = function () { copyWithFeedback(this, body); };
     };
     if (cfg.form_endpoint) {
       fetch(cfg.form_endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
