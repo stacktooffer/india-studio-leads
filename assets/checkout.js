@@ -86,6 +86,21 @@
     if (!/^\d{12}$/.test(utr)) return fail("The UTR is the 12-digit reference in your UPI payment receipt. Please check it and try again.");
     if (!cfg.live) return fail("Payments are not open yet, so there is no UTR to confirm. Download the free sample above, and check back once payments open.");
     var payload = { order_id: orderId, tier: tier, amount_inr: TIERS[tier].price, email: email, utr: utr, submitted_at: new Date().toISOString() };
+    if (cfg.google_form && cfg.google_form.url) {
+      var gf = cfg.google_form;
+      var params = new URLSearchParams();
+      params.set(gf.entries.order_id, orderId);
+      params.set(gf.entries.pack, gf.pack_values[tier]);
+      params.set(gf.entries.email, email);
+      params.set(gf.entries.utr, utr);
+      window.open(gf.url + "?usp=pp_url&" + params.toString(), "_blank");
+      document.getElementById("form-done").classList.remove("hidden");
+      document.getElementById("form-done-text").textContent = "Our confirmation form opened in a new tab with your Order ID, pack, email and UTR filled in. Press Submit there to finish — that is what starts your delivery. We will match your UTR against the bank credit and email your dataset ZIP, usually within 15–30 minutes.";
+      var body2 = "Order ID: " + orderId + "\nPack: " + TIERS[tier].short + " (₹" + TIERS[tier].price + ")\nDelivery email: " + email + "\nUPI UTR: " + utr;
+      document.getElementById("mailto-btn").href = "mailto:" + cfg.support_email + "?subject=" + encodeURIComponent("Payment confirmation " + orderId) + "&body=" + encodeURIComponent(body2);
+      document.getElementById("copy-details").onclick = function () { navigator.clipboard.writeText(body2); };
+      return;
+    }
     var done = function (text) {
       document.getElementById("form-done").classList.remove("hidden");
       document.getElementById("form-done-text").textContent = text;

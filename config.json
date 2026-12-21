@@ -14,5 +14,18 @@
       "price_inr": 999
     }
   },
-  "upi_id": "9436498382@ptsbi"
+  "upi_id": "9436498382@ptsbi",
+  "google_form": {
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdygZKSO8RyqtNUzceV7mocPZa8U0KF3iTj3asdor2p1t3F2A/viewform",
+    "entries": {
+      "order_id": "entry.161981099",
+      "pack": "entry.1688863836",
+      "email": "entry.1754324908",
+      "utr": "entry.1778531348"
+    },
+    "pack_values": {
+      "bengaluru": "Bengaluru pack — ₹499",
+      "four_city": "4-city pack — ₹999"
+    }
+  }
 }
