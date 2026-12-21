@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://india-studio-leads.pages.dev/sitemap.xml
