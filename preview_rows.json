@@ -1,0 +1,122 @@
+[
+  {
+    "business_name": "Aadya Furnishings | Turnkey Contract",
+    "primary_category": "interior designer",
+    "city": "Bengaluru",
+    "area": "Indiranagar",
+    "phone": "+91 81476 XXXXX",
+    "website": "https://aadyafurn.in/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "Aantrik Interiors",
+    "primary_category": "interior designer",
+    "city": "Bengaluru",
+    "area": "HSR Layout",
+    "phone": "+91 82173 XXXXX",
+    "website": "https://www.aantrik.in/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "Ace Interiors and Architects",
+    "primary_category": "interior designer",
+    "city": "Bengaluru",
+    "area": "Indiranagar",
+    "phone": "+91 98455 XXXXX",
+    "website": "http://www.aceinteriors.co/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "Ardes Architects & Interior Designers",
+    "primary_category": "interior designer",
+    "city": "Bengaluru",
+    "area": "JP Nagar",
+    "phone": "+91 80358 XXXXX",
+    "website": "https://www.ardesarchitects.com/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "Arthaa Design Studio",
+    "primary_category": "interior designer",
+    "city": "Bengaluru",
+    "area": "JP Nagar",
+    "phone": "+91 90083 XXXXX",
+    "website": "http://www.arthaadesignstudio.com/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "A R Designs",
+    "primary_category": "interior designer",
+    "city": "Mumbai",
+    "area": "Mulund",
+    "phone": "+91 97737 XXXXX",
+    "website": "http://ardesignsinterior.com/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "A2 Interio",
+    "primary_category": "interior designer",
+    "city": "Mumbai",
+    "area": "Malad",
+    "phone": "+91 97682 XXXXX",
+    "website": "http://www.a2interio.in/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "Alchemy Design Studio",
+    "primary_category": "interior designer",
+    "city": "Mumbai",
+    "area": "Bandra",
+    "phone": "+91 98204 XXXXX",
+    "website": "https://www.instagram.com/alchemy_design_studio/?hl=en",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "Arc One",
+    "primary_category": "interior designer",
+    "city": "Mumbai",
+    "area": "Andheri",
+    "phone": "+91 22429 XXXXX",
+    "website": "http://www.arcone.in/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  },
+  {
+    "business_name": "AZ Interior Designers and Turn Key Contractors",
+    "primary_category": "interior designer",
+    "city": "Mumbai",
+    "area": "Andheri",
+    "phone": "+91 79773 XXXXX",
+    "website": "https://az-interior-designers.grexa.site/",
+    "has_phone": "Yes",
+    "has_website": "Yes",
+    "outreach_tier": "A - contact first",
+    "outreach_priority_score": 100
+  }
+]
