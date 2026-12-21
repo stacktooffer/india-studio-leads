@@ -18,8 +18,9 @@
 
   function upiLink() {
     var t = TIERS[tier];
-    var q = new URLSearchParams({ pa: cfg.upi_id, pn: cfg.display_name, am: t.price.toFixed(2), cu: "INR", tn: orderId });
-    return "upi://pay?" + q.toString();
+    // Keep the @ in the UPI ID unencoded (the form UPI apps expect); encode the rest.
+    return "upi://pay?pa=" + cfg.upi_id + "&pn=" + encodeURIComponent(cfg.display_name) +
+      "&am=" + t.price.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(orderId);
   }
   function renderQR() {
     var box = document.getElementById("qr-box"), img = document.getElementById("qr-fallback");
